@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel = "stylesheet" href = "styles.css">
+    <title>SecureMe</title>
+    
+</head>
+<body>
+    <h1><i class="fas fa-shield-alt"></i> SecureMe</h1>
+    
+    <div class="main-container">
+        <!-- Left Panel - Generator -->
+        <div class="container left-panel">
+            <h2><i class="fas fa-key"></i> Password Generator</h2>
+            
+            <!-- Category Selection -->
+            <div class="category-selector">
+                <label for="category"><strong>Password Category:</strong></label>
+                <select id="category">
+                    <option value="general">General Use</option>
+                    <option value="banking">Banking & Finance</option>
+                    <option value="social">Social Media</option>
+                    <option value="work">Work & Professional</option>
+                    <option value="wifi">WiFi Network</option>
+                    <option value="gaming">Gaming Accounts</option>
+                    <option value="email">Email Accounts</option>
+                </select>
+            </div>
+
+            <!-- Password Display -->
+            <div class="result_container">
+                <span class="result">Click generate to create password</span>
+                <button class="btn" id="clipboard" title="Copy to clipboard">
+                    <i class="far fa-clipboard"></i>
+                </button>
+            </div>
+
+            <!-- Password Strength Indicator -->
+            <div class="strength-container">
+                <div class="strength-info">
+                    <span><strong>Password Strength:</strong></span>
+                    <span id="strength-text">Not Generated</span>
+                </div>
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strength-fill" style="width: 0%"></div>
+                </div>
+                <div class="security-score">
+                    <strong>Security Score: <span id="security-score">0</span>/100</strong>
+                    <div id="entropy-info" style="font-size: 12px; margin-top: 5px;">
+                        Entropy: <span id="entropy-bits">0</span> bits
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="alerts" id="alerts"></div>
+
+            <!-- Settings -->
+            <div class="settings">
+                <div class="setting">
+                    <label>Password Length</label>
+                    <input type="number" id="length" min="8" max="50" value="16"/>
+                </div>
+
+                <div class="setting">
+                    <label>Include uppercase letters</label>
+                    <input type="checkbox" id="uppercase" checked/>
+                </div>
+
+                <div class="setting">
+                    <label>Include lowercase letters</label>
+                    <input type="checkbox" id="lowercase" checked/>
+                </div>
+
+                <div class="setting">
+                    <label>Include numbers</label>
+                    <input type="checkbox" id="numbers" checked/>
+                </div>
+
+                <div class="setting">
+                    <label>Include symbols</label>
+                    <input type="checkbox" id="symbols" checked/>
+                </div>
+            </div>
+
+            <button class="btn btn-lg" id="Generate">
+                <i class="fas fa-sync-alt"></i> Generate New Password
+            </button>
+
+            <!-- Export Section -->
+            <div class="export-section">
+                <h3>Export Options</h3>
+                <div class="export-buttons">
+                    <button class="btn" id="export-txt">
+                        <i class="fas fa-file-alt"></i> Export as TXT
+                    </button>
+                    <button class="btn" id="export-csv">
+                        <i class="fas fa-file-csv"></i> Export as CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Password History -->
+            <div class="password-history">
+                <h3>Recent Passwords</h3>
+                <div id="history-container"></div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Security Tips and Info -->
+        <div class="container right-panel">
+            <h2><i class="fas fa-info-circle"></i> Security Information</h2>
+            
+            <!-- Security Tips -->
+            <div class="tips-section">
+                <h3><i class="fas fa-lightbulb"></i> Password Security Tips</h3>
+                <ul class="tips-list">
+                    <li>Use unique passwords for each account</li>
+                    <li>Never share your passwords with others</li>
+                    <li>Change passwords if you suspect they're compromised</li>
+                    <li>Use a reputable password manager</li>
+                    <li>Enable two-factor authentication when possible</li>
+                    <li>Avoid using personal information in passwords</li>
+                    <li>Don't use dictionary words or common patterns</li>
+                    <li>Store passwords securely, never in plain text</li>
+                </ul>
+            </div>
+
+            <!-- Category Information -->
+            <div class="alert alert-info" id="category-info">
+                <i class="fas fa-info-circle"></i>
+                <span>Select a category above to see specific recommendations.</span>
+            </div>
+
+            <!-- Strength Explanation -->
+            <div style="margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 8px;">
+                <h4>Understanding Password Strength</h4>
+                <p><strong>Weak (0-20):</strong> Easily guessable, avoid using</p>
+                <p><strong>Fair (21-40):</strong> Better but still vulnerable</p>
+                <p><strong>Good (41-60):</strong> Decent for low-risk accounts</p>
+                <p><strong>Strong (61-80):</strong> Good for most purposes</p>
+                <p><strong>Very Strong (81-100):</strong> Excellent for sensitive accounts</p>
+            </div>
+
+            <!-- Common Attack Methods -->
+            <div style="margin-top: 20px; padding: 15px; background: #fff5f5; border-radius: 8px; border-left: 4px solid #e53e3e;">
+                <h4><i class="fas fa-exclamation-triangle"></i> Common Password Attacks</h4>
+                <p><strong>Dictionary Attacks:</strong> Using common words and phrases</p>
+                <p><strong>Brute Force:</strong> Trying all possible combinations</p>
+                <p><strong>Social Engineering:</strong> Guessing based on personal info</p>
+                <p><strong>Rainbow Tables:</strong> Pre-computed hash lookups</p>
+            </div>
+        </div>
+    </div>
+
+    <script src = "script.js"></script>
+</body>
+</html>
